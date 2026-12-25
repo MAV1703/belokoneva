@@ -37,8 +37,11 @@ $sendPasswordResetLink = function () {
 ?>
 
 <div>
-    <div class="mb-4 text-sm text-gray-600">
-        {{ __('Forgot your password? No problem. Just let us know your email address and we will email you a password reset link that will allow you to choose a new one.') }}
+    <h1 class="font-serif text-2xl text-[#473324] mb-1">
+        Восстановление пароля
+    </h1>
+    <div class="mb-4 text-sm text-[#473324]/70">
+        Забыли пароль? Не проблема. Укажите email администратора, и мы отправим ссылку для сброса пароля.
     </div>
 
     <!-- Session Status -->
@@ -47,14 +50,17 @@ $sendPasswordResetLink = function () {
     <form wire:submit="sendPasswordResetLink">
         <!-- Email Address -->
         <div>
-            <x-input-label for="email" :value="__('Email')" />
-            <x-text-input wire:model="email" id="email" class="block mt-1 w-full" type="email" name="email" required autofocus />
+            <x-input-label for="email" :value="'Email'" />
+            <x-text-input wire:model="email" id="email" class="block" type="email" name="email" required autofocus />
             <x-input-error :messages="$errors->get('email')" class="mt-2" />
         </div>
 
-        <div class="flex items-center justify-end mt-4">
+        <div class="flex items-center justify-between mt-6 gap-3">
+            <a class="text-sm text-[#7c5c46] hover:text-[#473324] underline underline-offset-4 transition" href="{{ route('login') }}" wire:navigate>
+                ← Назад к входу
+            </a>
             <x-primary-button>
-                {{ __('Email Password Reset Link') }}
+                Отправить ссылку
             </x-primary-button>
         </div>
     </form>

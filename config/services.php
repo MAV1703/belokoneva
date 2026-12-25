@@ -35,4 +35,8 @@ return [
         ],
     ],
 
+    'max' => [
+        'bot_token' => env('MAX_BOT_TOKEN'),
+    ],
+
 ];
