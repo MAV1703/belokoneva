@@ -39,14 +39,17 @@
                     </a>
 
                     <!-- Выйти -->
-                    <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-xl text-[#473324]/80 hover:bg-[#f7ece1]/70 hover:text-[#473324] transition lg:mt-4 shrink-0">
-                        <svg class="w-5 h-5 text-[#8c7361]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
-                            <polyline points="16 17 21 12 16 7" />
-                            <line x1="21" y1="12" x2="9" y2="12" />
-                        </svg>
-                        <span>Выйти</span>
-                    </a>
+                    <form method="POST" action="{{ route('logout') }}" class="shrink-0 lg:mt-4">
+                        @csrf
+                        <button type="submit" class="flex items-center gap-3 w-full px-4 py-3 rounded-xl text-[#473324]/80 hover:bg-[#f7ece1]/70 hover:text-[#473324] transition text-left">
+                            <svg class="w-5 h-5 text-[#8c7361]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                                <polyline points="16 17 21 12 16 7" />
+                                <line x1="21" y1="12" x2="9" y2="12" />
+                            </svg>
+                            <span>Выйти</span>
+                        </button>
+                    </form>
                 </nav>
             </aside>
 

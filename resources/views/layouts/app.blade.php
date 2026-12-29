@@ -6,7 +6,18 @@
         <meta name="csrf-token" content="{{ csrf_token() }}">
         <link rel="icon" type="image/png" href="{{ asset('images/bag.png') }}">
 
-        <title>{{ $title }}</title>
+        <title>{{ $title ?? config('app.name', 'Laravel') }}</title>
+
+        <!-- Social preview -->
+        <meta property="og:type" content="website">
+        <meta property="og:site_name" content="Анна Белоконева">
+        <meta property="og:title" content="{{ $title ?? 'Анна Белоконева' }}">
+        <meta property="og:description" content="Подарки ручной работы на любой повод — каталог изделий Анны Белоконевой">
+        <meta property="og:image" content="{{ asset('images/hero1bg.jpeg') }}">
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="twitter:title" content="{{ $title ?? 'Анна Белоконева' }}">
+        <meta name="twitter:description" content="Подарки ручной работы на любой повод — каталог изделий Анны Белоконевой">
+        <meta name="twitter:image" content="{{ asset('images/hero1bg.jpeg') }}">
 
         <!-- Fonts -->
         <link rel="preconnect" href="https://fonts.bunny.net">
