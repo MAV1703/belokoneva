@@ -21,7 +21,7 @@
                 >
                     @foreach ($products as $product)
                         @php $firstPic = $product->pictures[0] ?? null; @endphp
-                        <div wire:key="random-{{ $product->id }}" class="snap-start shrink-0 w-[60%] sm:w-52">
+                        <div wire:key="random-{{ $product->id }}" class="snap-start shrink-0 w-[80%] sm:w-52">
                             <div
                                 wire:click="openProduct({{ $product->id }})"
                                 class="p-2 rounded-2xl bg-[#d8bda6] border border-[#dbc9bb] shadow-sm hover:shadow-md hover:-translate-y-0.5 transition cursor-pointer"

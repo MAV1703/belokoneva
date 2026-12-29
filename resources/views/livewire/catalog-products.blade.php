@@ -132,9 +132,19 @@
             @endforeach
         </div>
 
-        <div class="mt-10">
-            {{ $products->links() }}
-        </div>
+        @if ($products->hasMorePages())
+            <div class="mt-10 flex justify-center">
+                <button
+                    type="button"
+                    wire:click="loadMore"
+                    wire:loading.attr="disabled"
+                    class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#c88a7b] text-[#473324] text-sm font-medium shadow-sm hover:bg-[#b97868] transition disabled:opacity-60"
+                >
+                    <span wire:loading.remove wire:target="loadMore">Показать ещё</span>
+                    <span wire:loading wire:target="loadMore">Загрузка…</span>
+                </button>
+            </div>
+        @endif
     @endif
 
     @if ($deletingProductId)

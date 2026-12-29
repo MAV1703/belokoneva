@@ -17,6 +17,8 @@ class CatalogProducts extends Component
 
     public $categoryId = null;
 
+    public int $perPage = 10;
+
     public function mount(?Category $category = null): void
     {
         $this->categoryId = $category?->id;
@@ -31,6 +33,13 @@ class CatalogProducts extends Component
     public function updatedCategoryId(): void
     {
         $this->resetPage();
+        $this->perPage = 10;
+    }
+
+    public function loadMore(): void
+    {
+        $this->resetPage();
+        $this->perPage += 10;
     }
 
     public function addToCart(int $productId): void
@@ -55,7 +64,7 @@ class CatalogProducts extends Component
             'products' => Product::with('category')
                 ->when($this->categoryId, fn ($query) => $query->where('category_id', $this->categoryId))
                 ->latest()
-                ->paginate(12),
+                ->paginate($this->perPage),
         ]);
     }
 }
