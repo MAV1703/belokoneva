@@ -1,4 +1,4 @@
-<footer class="relative w-full bg-[#e8d5c4] border-t border-[#d8c3b0] text-[#473324] overflow-hidden">
+<footer class="relative w-full mt-auto bg-[#e8d5c4] border-t border-[#d8c3b0] text-[#473324] overflow-hidden">
     <!-- Насыщенная фоновая картинка слева + размытие только правого края -->
     <div class="hidden sm:block absolute inset-y-0 left-0 h-full pointer-events-none select-none">
         <img

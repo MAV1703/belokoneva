@@ -18,7 +18,7 @@ class CategoryManage extends Component
     #[Validate('required|string|min:2|max:100')]
     public string $name = '';
 
-    #[Validate('required|image|mimes:jpg,jpeg,png,webp|max:5120')]
+    #[Validate('required|image|mimes:jpg,jpeg,png,webp|max:20480')]
     public $image;
 
     // Поля модального окна редактирования
@@ -42,14 +42,14 @@ class CategoryManage extends Component
     {
         $this->validate([
             'name' => 'required|string|min:2|max:100',
-            'image' => 'required|image|mimes:jpg,jpeg,png,webp|max:5120',
+            'image' => 'required|image|mimes:jpg,jpeg,png,webp|max:20480',
         ], [
             'name.required' => 'Введите название категории.',
             'name.min' => 'Название должно содержать минимум 2 символа.',
             'image.required' => 'Загрузите обложку категории.',
             'image.image' => 'Файл должен быть изображением.',
             'image.mimes' => 'Допустимые форматы: JPG, PNG или WebP.',
-            'image.max' => 'Максимальный размер файла — 5 МБ.',
+            'image.max' => 'Максимальный размер файла — 20 МБ.',
         ]);
 
         $path = ImageStorage::store($this->image, 'categories');
@@ -85,13 +85,13 @@ class CategoryManage extends Component
     {
         $this->validate([
             'editingName' => 'required|string|min:2|max:100',
-            'editingImage' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
+            'editingImage' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:20480',
         ], [
             'editingName.required' => 'Введите название категории.',
             'editingName.min' => 'Название должно содержать минимум 2 символа.',
             'editingImage.image' => 'Файл должен быть изображением.',
             'editingImage.mimes' => 'Допустимые форматы: JPG, PNG или WebP.',
-            'editingImage.max' => 'Максимальный размер файла — 5 МБ.',
+            'editingImage.max' => 'Максимальный размер файла — 20 МБ.',
         ]);
 
         $category = Category::findOrFail($this->editingCategoryId);

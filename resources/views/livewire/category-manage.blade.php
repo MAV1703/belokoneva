@@ -108,7 +108,7 @@
                                 <p class="text-xs text-[#473324]/75">
                                     Перетащите изображение сюда<br>или <span class="underline text-[#b97868]">выберите файл</span>
                                 </p>
-                                <p class="mt-1 text-[11px] text-[#473324]/45">JPG, PNG, WebP до 5 МБ</p>
+                                <p class="mt-1 text-[11px] text-[#473324]/45">JPG, PNG, WebP до 20 МБ</p>
                             </div>
 
                             <div wire:loading wire:target="image" class="py-3 text-xs text-[#7c5c46]">

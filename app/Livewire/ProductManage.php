@@ -60,7 +60,7 @@ class ProductManage extends Component
             'category_id' => 'required|exists:categories,id',
             'price' => 'required|integer|min:1|max:10000000',
             'pictures' => 'required|array|min:1|max:10',
-            'pictures.*' => 'image|mimes:jpg,jpeg,png,webp|max:5120',
+            'pictures.*' => 'image|mimes:jpg,jpeg,png,webp|max:20480',
             'is_popular' => 'boolean',
         ], [
             'name.required' => 'Введите название товара.',
@@ -75,7 +75,7 @@ class ProductManage extends Component
             'pictures.max' => 'Можно загрузить не более 10 фотографий.',
             'pictures.*.image' => 'Каждый файл должен быть изображением.',
             'pictures.*.mimes' => 'Допустимые форматы: JPG, PNG или WebP.',
-            'pictures.*.max' => 'Максимальный размер каждого фото — 5 МБ.',
+            'pictures.*.max' => 'Максимальный размер каждого фото — 20 МБ.',
         ]);
 
         $storedPaths = [];

@@ -75,7 +75,7 @@ trait ManagesProductEditing
             'editingCategoryId' => 'required|exists:categories,id',
             'editingPrice' => 'required|integer|min:1|max:10000000',
             'editingPictures' => 'nullable|array|max:10',
-            'editingPictures.*' => 'image|mimes:jpg,jpeg,png,webp|max:5120',
+            'editingPictures.*' => 'image|mimes:jpg,jpeg,png,webp|max:20480',
             'editingIsPopular' => 'boolean',
         ], [
             'editingName.required' => 'Введите название товара.',
@@ -84,7 +84,7 @@ trait ManagesProductEditing
             'editingPrice.integer' => 'Цена должна быть целым числом.',
             'editingPictures.*.image' => 'Каждый файл должен быть изображением.',
             'editingPictures.*.mimes' => 'Допустимые форматы: JPG, PNG или WebP.',
-            'editingPictures.*.max' => 'Максимальный размер фото — 5 МБ.',
+            'editingPictures.*.max' => 'Максимальный размер фото — 20 МБ.',
         ]);
 
         $product = Product::findOrFail($this->editingProductId);
